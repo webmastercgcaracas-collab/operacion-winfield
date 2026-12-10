@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operación Winfield | Visión y Fórmula — Escape Room Geopolítico</title>
+  <!-- Tipografías institucionales: Roboto y JetBrains Mono para cables diplomáticos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    @layer reset, tokens, layout, components, utilities;
+
+    @layer reset {
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+      }
+      body {
+        min-height: 100dvh;
+        font-family: var(--font-sans);
+        color: var(--ink-primary);
+        background-color: var(--paper-base);
+        background-image:
+          radial-gradient(rgba(30, 58, 95, 0.045) 1px, transparent 0),
+          radial-gradient(rgba(27, 77, 62, 0.035) 1px, transparent 0),
+          linear-gradient(180deg, var(--paper-light) 0%, var(--paper-base) 55%, var(--paper-shade) 100%);
+        background-size: 28px 28px, 42px 42px, 100% 100%;
+        background-position: 0 0, 14px 14px, 0 0;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, select, input {
+        font-family: inherit;
+        color: inherit;
+      }
+    }
+
+    @layer tokens {
+      :root {
+        /* Identidad Visual: Visión y Fórmula */
+        --paper-light: #F7F4EC;
+        --paper-base: #F3EFE3;
+        --paper-shade: #EAE4D3;
+        --paper-card: #FCFBF7;
+
+        --brand-green: #1B4D3E;
+        --brand-green-dark: #12362B;
+        --brand-green-soft: rgba(27, 77, 62, 0.10);
+
+        --brand-blue: #1E3A5F;
+        --brand-blue-dark: #142842;
+        --brand-blue-soft: rgba(30, 58, 95, 0.10);
+
+        --brand-silver: #8C9BA5;
+        --brand-silver-light: #C0C7CC;
+        --brand-silver-border: #D2D6D9;
+
+        --ink-primary: #1B242C;
+        --ink-secondary: #43505C;
+        --ink-muted: #64727E;
+
+        --status-ok: #1B6B4A;
+        --status-ok-bg: #E3F3EC;
+        --status-warn: #9A5B13;
+        --status-warn-bg: #FDF2E2;
+        --status-danger: #9B2226;
+        --status-danger-bg: #FBE9E9;
+
+        --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+
+        --shadow-dossier:
+          0 1px 2px rgba(20, 40, 66, 0.06),
+          0 8px 24px -4px rgba(20, 40, 66, 0.10),
+          inset 0 0 0 1px rgba(192, 199, 204, 0.65);
+        --shadow-elevated: 0 14px 34px -8px rgba(20, 40, 66, 0.18);
+      }
+    }
+
+    @layer layout {
+      .app-shell {
+        width: min(1040px, 94vw);
+        margin: 0 auto;
+        padding: clamp(1rem, 2.5vw, 2rem) 0 3.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      /* Cabecera Institucional */
+      .institutional-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 2px solid var(--brand-blue);
+      }
+
+      .brand-identity {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .brand-seal {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-blue) 100%);
+        color: #F7F4EC;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+        border: 2px solid var(--brand-silver-light);
+        box-shadow: 0 3px 8px rgba(27, 77, 62, 0.25);
+        flex-shrink: 0;
+      }
+
+      .brand-titles h1 {
+        font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+        font-weight: 700;
+        color: var(--brand-blue);
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+      }
+
+      .brand-titles p {
+        font-size: 0.82rem;
+        color: var(--brand-green);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .classification-stamp {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--brand-green);
+        border: 1.5px solid var(--brand-green);
+        background: rgba(27, 77, 62, 0.06);
+        padding: 0.3rem 0.65rem;
+        border-radius: var(--radius-sm);
+        text-transform: uppercase;
+      }
+
+      /* Barra Superior Persistente (HUD) */
+      .hud-bar {
+        position: sticky;
+        top: 0.65rem;
+        z-index: 30;
+        background: var(--paper-card);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-dossier);
+        border-left: 5px solid var(--brand-green);
+        padding: 0.75rem 1.1rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .hud-bar[hidden] {
+        display: none;
+      }
+
+      .hud-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .hud-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+        font-weight: 700;
+      }
+
+      .hud-value {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .timer-wrapper {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .timer-display {
+        font-family: var(--font-mono);
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--brand-green);
+        background: var(--brand-green-soft);
+        padding: 0.15rem 0.55rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(27, 77, 62, 0.25);
+        transition: color 0.25s ease, background-color 0.25s ease;
+      }
+
+      .timer-display.is-warning {
+        color: var(--status-warn);
+        background: var(--status-warn-bg);
+        border-color: rgba(154, 91, 19, 0.35);
+      }
+
+      .timer-display.is-critical {
+        color: var(--status-danger);
+        background: var(--status-danger-bg);
+        border-color: rgba(155, 34, 38, 0.4);
+        animation: pulseAlert 1s infinite;
+      }
+
+      .time-delta-badge {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.15rem 0.45rem;
+        border-radius: 999px;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        pointer-events: none;
+      }
+
+      .time-delta-badge.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .time-delta-badge.bonus {
+        background: var(--status-ok-bg);
+        color: var(--status-ok);
+        border: 1px solid rgba(27, 107, 74, 0.3);
+      }
+
+      .time-delta-badge.penalty {
+        background: var(--status-danger-bg);
+        color: var(--status-danger);
+        border: 1px solid rgba(155, 34, 38, 0.3);
+      }
+
+      .hud-actions {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      /* Contenedor Principal de Dossier */
+      .dossier-card {
+        background: var(--paper-card);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-dossier);
+        padding: clamp(1.25rem, 3vw, 2.25rem);
+        position: relative;
+        overflow: hidden;
+        border-top: 4px solid var(--brand-blue);
+      }
+
+      .dossier-card::after {
+        content: "EXPEDIENTE DIPLOMÁTICO // WINFIELD-02";
+        position: absolute;
+        top: 0.85rem;
+        right: 1.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--brand-silver);
+        letter-spacing: 0.08em;
+        pointer-events: none;
+      }
+
+      .screen-section[hidden] {
+        display: none;
+      }
+    }
+
+    @layer components {
+      /* Botones Institucionales */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.72rem 1.35rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        font-size: 0.94rem;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        text-decoration: none;
+      }
+
+      .btn:focus-visible, select:focus-visible, input:focus-visible {
+        outline: 3px solid var(--brand-blue);
+        outline-offset: 2px;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, var(--brand-green) 0%, var(--brand-green-dark) 100%);
+        color: #FFFFFF;
+        box-shadow: 0 3px 10px rgba(27, 77, 62, 0.28);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(180deg, #215E4C 0%, var(--brand-green) 100%);
+        box-shadow: 0 5px 14px rgba(27, 77, 62, 0.35);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(180deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+        color: #FFFFFF;
+        box-shadow: 0 3px 10px rgba(30, 58, 95, 0.25);
+      }
+
+      .btn-secondary:hover {
+        background: linear-gradient(180deg, #274A78 0%, var(--brand-blue) 100%);
+      }
+
+      .btn-outline {
+        background: var(--paper-light);
+        color: var(--brand-blue);
+        border-color: var(--brand-silver);
+      }
+
+      .btn-outline:hover {
+        background: var(--brand-blue-soft);
+        border-color: var(--brand-blue);
+      }
+
+      .btn-intel {
+        background: var(--paper-light);
+        color: var(--brand-blue);
+        border: 1px solid var(--brand-silver);
+        padding: 0.5rem 0.9rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+
+      .btn-intel:hover {
+        background: var(--brand-blue);
+        color: #FFFFFF;
+        border-color: var(--brand-blue);
+      }
+
+      /* Títulos y bloques de expediente */
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--brand-green);
+        margin-bottom: 0.35rem;
+      }
+
+      .section-title {
+        font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+        font-weight: 700;
+        color: var(--brand-blue);
+        margin-bottom: 0.85rem;
+        line-height: 1.25;
+      }
+
+      .lead-text {
+        font-size: 1.02rem;
+        color: var(--ink-secondary);
+        margin-bottom: 1.35rem;
+        max-width: 78ch;
+      }
+
+      .briefing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin: 1.35rem 0;
+      }
+
+      .info-panel {
+        background: var(--paper-light);
+        border: 1px solid var(--brand-silver-border);
+        border-radius: var(--radius-md);
+        padding: 1.1rem 1.2rem;
+      }
+
+      .info-panel h3 {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+        margin-bottom: 0.55rem;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .rank-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        font-size: 0.88rem;
+      }
+
+      .rank-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.35rem 0.55rem;
+        background: var(--paper-card);
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(192, 199, 204, 0.55);
+      }
+
+      .rank-badge-pill {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        padding: 0.12rem 0.45rem;
+        border-radius: 999px;
+        background: var(--brand-blue-soft);
+        color: var(--brand-blue);
+        font-weight: 600;
+      }
+
+      .record-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        background: linear-gradient(90deg, rgba(27, 77, 62, 0.08) 0%, rgba(30, 58, 95, 0.08) 100%);
+        border: 1px solid var(--brand-silver);
+        border-radius: var(--radius-md);
+        padding: 0.8rem 1.1rem;
+        margin-bottom: 1.35rem;
+        font-size: 0.9rem;
+      }
+
+      /* NIVEL 1: Cable Diplomático */
+      .cable-box {
+        background: #F4F1E8;
+        border: 1.5px solid var(--brand-silver);
+        border-left: 5px solid var(--brand-blue);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        line-height: 1.75;
+        color: var(--ink-primary);
+        margin-bottom: 1.25rem;
+      }
+
+      .cable-header {
+        border-bottom: 1px dashed var(--brand-silver);
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.85rem;
+        font-size: 0.78rem;
+        color: var(--ink-secondary);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.25rem;
+      }
+
+      .cipher-slot {
+        display: inline-block;
+        vertical-align: middle;
+        margin: 0.15rem 0.2rem;
+      }
+
+      .cipher-select {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+        background: #FFFFFF;
+        border: 2px solid var(--brand-blue);
+        border-radius: var(--radius-sm);
+        padding: 0.25rem 0.5rem;
+        cursor: pointer;
+      }
+
+      .cipher-select.is-correct {
+        border-color: var(--status-ok);
+        background: var(--status-ok-bg);
+        color: var(--status-ok);
+      }
+
+      .cipher-select.is-wrong {
+        border-color: var(--status-danger);
+        background: var(--status-danger-bg);
+        color: var(--status-danger);
+      }
+
+      .glossary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .glossary-card {
+        background: var(--paper-light);
+        border: 1px solid var(--brand-silver-border);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 0.9rem;
+        font-size: 0.84rem;
+      }
+
+      .glossary-card strong {
+        display: block;
+        font-family: var(--font-mono);
+        color: var(--brand-green);
+        font-size: 0.82rem;
+        margin-bottom: 0.2rem;
+      }
+
+      /* NIVEL 2: Mesa de Protocolo */
+      .protocol-stage {
+        background: radial-gradient(circle at center, #EAE5D6 0%, #DFD8C5 100%);
+        border: 1.5px solid var(--brand-silver);
+        border-radius: var(--radius-lg);
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .protocol-table-visual {
+        background: linear-gradient(180deg, #1B4D3E 0%, #143A2F 100%);
+        border: 4px solid #6E5438;
+        border-radius: 12px;
+        padding: 1rem;
+        color: #F7F4EC;
+        text-align: center;
+        margin-bottom: 1rem;
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+      }
+
+      .protocol-table-visual p {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        opacity: 0.9;
+      }
+
+      .stations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.95rem;
+      }
+
+      .station-card {
+        background: var(--paper-card);
+        border: 1.5px solid var(--brand-silver);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.8rem;
+        transition: border-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .station-card:hover {
+        border-color: var(--brand-blue);
+      }
+
+      .station-card.inspected {
+        border-left: 5px solid var(--brand-blue);
+      }
+
+      .station-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .station-tag {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+        background: var(--brand-blue-soft);
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+      }
+
+      .station-title {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+        margin-top: 0.35rem;
+      }
+
+      .station-detail {
+        font-size: 0.86rem;
+        color: var(--ink-secondary);
+        background: var(--paper-light);
+        padding: 0.65rem;
+        border-radius: var(--radius-sm);
+        border: 1px dashed var(--brand-silver);
+      }
+
+      .audit-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.45rem;
+      }
+
+      .audit-btn {
+        padding: 0.45rem 0.5rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--brand-silver);
+        background: var(--paper-light);
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .audit-btn[aria-pressed="true"].choice-valid {
+        background: var(--status-ok-bg);
+        border-color: var(--status-ok);
+        color: var(--status-ok);
+      }
+
+      .audit-btn[aria-pressed="true"].choice-breach {
+        background: var(--status-danger-bg);
+        border-color: var(--status-danger);
+        color: var(--status-danger);
+      }
+
+      /* NIVEL 3: Canal Reservado (Backchannel) */
+      .stability-meter-box {
+        background: var(--paper-light);
+        border: 1px solid var(--brand-silver);
+        border-radius: var(--radius-md);
+        padding: 0.95rem 1.15rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .stability-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.88rem;
+        font-weight: 700;
+        margin-bottom: 0.45rem;
+        color: var(--brand-blue);
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 12px;
+        background: #DCE1E5;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 60%;
+        background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-green) 100%);
+        border-radius: 999px;
+        transition: width 0.4s ease, background 0.4s ease;
+      }
+
+      .crisis-dispatch {
+        background: #F4F1E8;
+        border-left: 5px solid var(--brand-green);
+        border-radius: var(--radius-md);
+        padding: 1.15rem 1.25rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .crisis-dispatch h3 {
+        font-size: 1.05rem;
+        color: var(--brand-blue);
+        margin-bottom: 0.45rem;
+      }
+
+      .decision-options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .decision-card {
+        text-align: left;
+        background: var(--paper-card);
+        border: 1.5px solid var(--brand-silver);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.15rem;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .decision-card:hover {
+        border-color: var(--brand-green);
+        background: rgba(27, 77, 62, 0.04);
+        transform: translateX(3px);
+      }
+
+      .decision-channel-tag {
+        align-self: flex-start;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        background: var(--brand-blue-soft);
+        color: var(--brand-blue);
+      }
+
+      .decision-card strong {
+        font-size: 0.98rem;
+        color: var(--ink-primary);
+      }
+
+      .decision-card span.desc {
+        font-size: 0.88rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Panel de Retroalimentación Doctrinal */
+      .feedback-panel {
+        margin-top: 1.25rem;
+        border-radius: var(--radius-md);
+        padding: 1.15rem 1.25rem;
+        border-left: 5px solid var(--brand-green);
+        background: var(--status-ok-bg);
+        color: var(--ink-primary);
+      }
+
+      .feedback-panel.is-error {
+        border-left-color: var(--status-danger);
+        background: var(--status-danger-bg);
+      }
+
+      .feedback-panel h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+        color: var(--brand-blue);
+      }
+
+      .feedback-panel p {
+        font-size: 0.92rem;
+        margin-bottom: 0.85rem;
+      }
+
+      /* Pantalla Final / Certificado */
+      .certificate-frame {
+        border: 2px solid var(--brand-blue);
+        outline: 4px double var(--brand-silver);
+        outline-offset: -8px;
+        background: linear-gradient(180deg, #FCFBF7 0%, #F4EFE2 100%);
+        border-radius: var(--radius-md);
+        padding: clamp(1.35rem, 3vw, 2.2rem);
+        margin: 1rem 0 1.5rem;
+      }
+
+      .certificate-rank {
+        font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+        font-weight: 700;
+        color: var(--brand-green);
+        margin: 0.35rem 0 0.75rem;
+      }
+
+      .metrics-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 0.85rem;
+        margin: 1.15rem 0;
+      }
+
+      .metric-box {
+        background: var(--paper-card);
+        border: 1px solid var(--brand-silver);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem;
+        text-align: center;
+      }
+
+      .metric-box .val {
+        font-family: var(--font-mono);
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+      }
+
+      .metric-box .lbl {
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        letter-spacing: 0.05em;
+      }
+
+      .doctrine-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin-top: 1.15rem;
+      }
+
+      /* Dialog Nativo para Inteligencia / Pistas */
+      dialog.intel-dialog {
+        margin: auto;
+        width: min(520px, 92vw);
+        border: none;
+        border-top: 5px solid var(--brand-blue);
+        border-radius: var(--radius-lg);
+        background: var(--paper-card);
+        color: var(--ink-primary);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-elevated);
+      }
+
+      dialog.intel-dialog::backdrop {
+        background: rgba(20, 40, 66, 0.58);
+        backdrop-filter: blur(2px);
+      }
+
+      .dialog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.85rem;
+      }
+
+      .dialog-header h3 {
+        font-size: 1.1rem;
+        color: var(--brand-blue);
+      }
+
+      .dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.65rem;
+        margin-top: 1.25rem;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+
+      .copy-toast {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--status-ok);
+      }
+
+      @keyframes pulseAlert {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.65; }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabecera Institucional Visión y Fórmula -->
+    <header class="institutional-banner">
+      <div class="brand-identity">
+        <div class="brand-seal" aria-hidden="true">V&amp;F</div>
+        <div class="brand-titles">
+          <p>Visión y Fórmula &bull; Academia de Estrategia</p>
+          <h1>Operación Winfield</h1>
+        </div>
+      </div>
+      <div class="classification-stamp" aria-label="Nivel de clasificación">
+        RESERVADO // CANAL BILATERAL
+      </div>
+    </header>
+
+    <!-- Barra Superior Persistente (HUD de Partida) -->
+    <section id="hudBar" class="hud-bar" aria-label="Estado de la operación" hidden>
+      <div class="hud-item">
+        <span class="hud-label">Fase de Misión</span>
+        <span class="hud-value" id="hudLevel">Nivel 1 / 3</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Rango Diplomático</span>
+        <span class="hud-value" id="hudRank">Agregado Junior</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Margen Táctico</span>
+        <div class="timer-wrapper">
+          <span id="hudTimer" class="timer-display" role="timer" aria-live="off">03:00</span>
+          <span id="timeDeltaBadge" class="time-delta-badge" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="hud-actions">
+        <button type="button" id="btnOpenIntel" class="btn btn-intel">
+          Solicitar Inteligencia (-15s)
+        </button>
+      </div>
+    </section>
+
+    <!-- Contenedor Principal del Expediente -->
+    <main class="dossier-card">
+      <!-- PANTALLA 0: BRIEFING INICIAL -->
+      <section id="screenBriefing" class="screen-section" aria-labelledby="briefingHeading">
+        <p class="eyebrow">Directiva de Crisis N.º 02 &mdash; Residencia Winfield</p>
+        <h2 id="briefingHeading" class="section-title">Diplomacia Pública vs. Canal Reservado (Backchannel)</h2>
+        <p class="lead-text">
+          Una filtración sobre aranceles estratégicos amenaza con provocar la ruptura inmediata entre dos aliados históricos a pocas horas de una cumbre bilateral. Como oficial asignado a la misión en <strong>Winfield House</strong>, debes descifrar comunicaciones interceptadas, auditar el ceremonial de Estado y conducir una desescalada discreta antes de que la presión mediática haga irreversible el conflicto.
+        </p>
+
+        <div id="savedRecordBanner" class="record-banner" hidden>
+          <span><strong>Historial de Cancillería:</strong> Mejor rango alcanzado: <strong id="bestRankText">—</strong></span>
+          <span>Récord de tiempo restante: <strong id="bestTimeText">—</strong></span>
+        </div>
+
+        <div class="briefing-grid">
+          <article class="info-panel">
+            <h3>Escalafón y Ascenso Diplomático</h3>
+            <ul class="rank-list">
+              <li><span>4. Embajador Plenipotenciario</span> <span class="rank-badge-pill">Élite (&ge;140s / 0 fallos)</span></li>
+              <li><span>3. Consejero de Estado</span> <span class="rank-badge-pill">Alto (&ge;95s)</span></li>
+              <li><span>2. Oficial de Enlace Senior</span> <span class="rank-badge-pill">Competente (&ge;45s)</span></li>
+              <li><span>1. Agregado Junior</span> <span class="rank-badge-pill">Rango Inicial</span></li>
+            </ul>
+          </article>
+
+          <article class="info-panel">
+            <h3>Regla de Ventaja Estratégica</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 0.55rem;">
+              La anticipación en diplomacia se traduce en margen de maniobra temporal:
+            </p>
+            <ul class="rank-list">
+              <li><span>Resolución de nivel sin errores</span> <span class="rank-badge-pill" style="color: var(--status-ok); background: var(--status-ok-bg);">+30s / +35s</span></li>
+              <li><span>Error de procedimiento o cable</span> <span class="rank-badge-pill" style="color: var(--status-danger); background: var(--status-danger-bg);">-20s</span></li>
+              <li><span>Consulta a Inteligencia</span> <span class="rank-badge-pill" style="color: var(--status-warn); background: var(--status-warn-bg);">-15s</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="btnStartMission" class="btn btn-primary">
+            Iniciar Operación Winfield
+          </button>
+        </div>
+      </section>
+
+      <!-- NIVEL 1: VALIJA DIPLOMÁTICA -->
+      <section id="screenLevel1" class="screen-section" aria-labelledby="level1Heading" hidden>
+        <p class="eyebrow">Nivel 1 de 3 &bull; Valija Diplomática</p>
+        <h2 id="level1Heading" class="section-title">Descifrado de Cable Interceptado</h2>
+        <p class="lead-text">
+          Nuestra estación de escucha interceptó un despacho urgente enviado desde la embajada hacia la Residencia Winfield. Tres términos jurídicos clave fueron sustituidos por códigos alfanuméricos. Utiliza el glosario consular para reconstruir el mensaje exacto.
+        </p>
+
+        <div class="cable-box" role="region" aria-label="Cable diplomático cifrado">
+          <div class="cable-header">
+            <span><strong>ORIGEN:</strong> EMBAJADA CENTRAL (SEC-04)</span>
+            <span><strong>DESTINO:</strong> MISIÓN WINFIELD</span>
+            <span><strong>PRIORIDAD:</strong> FLASH / CIFRADO ALFA</span>
+            <span><strong>REF:</strong> #WF-1946-B</span>
+          </div>
+          <p>
+            &ldquo;Ante la escalada retórica en prensa, Cancillería instruye evitar toda declaración pública y activar de inmediato un
+            <span class="cipher-slot">
+              <label for="slot1" class="visually-hidden" style="position:absolute;left:-9999px;">Código K-07</label>
+              <select id="slot1" class="cipher-select" data-answer="CANAL RESERVADO">
+                <option value="">[CÓDIGO K-07]</option>
+                <option value="EXEQUÁTUR">EXEQUÁTUR</option>
+                <option value="CANAL RESERVADO">CANAL RESERVADO</option>
+                <option value="PERSONA NON GRATA">PERSONA NON GRATA</option>
+                <option value="PLÁCET">PLÁCET</option>
+              </select>
+            </span>
+            con el enviado especial del Ministerio. Remitiremos mañana una
+            <span class="cipher-slot">
+              <label for="slot2" class="visually-hidden" style="position:absolute;left:-9999px;">Código M-14</label>
+              <select id="slot2" class="cipher-select" data-answer="NOTA VERBAL">
+                <option value="">[CÓDIGO M-14]</option>
+                <option value="NOTA VERBAL">NOTA VERBAL</option>
+                <option value="CARTA CREDENCIAL">CARTA CREDENCIAL</option>
+                <option value="ULTIMÁTUM">ULTIMÁTUM</option>
+                <option value="SALVOCONDUCTO">SALVOCONDUCTO</option>
+              </select>
+            </span>
+            sin firma comprometedora para aclarar que la suspensión arancelaria sigue vigente, siempre que su gobierno otorgue el
+            <span class="cipher-slot">
+              <label for="slot3" class="visually-hidden" style="position:absolute;left:-9999px;">Código R-22</label>
+              <select id="slot3" class="cipher-select" data-answer="PLÁCET">
+                <option value="">[CÓDIGO R-22]</option>
+                <option value="PERSONA NON GRATA">PERSONA NON GRATA</option>
+                <option value="EXEQUÁTUR">EXEQUÁTUR</option>
+                <option value="PLÁCET">PLÁCET</option>
+                <option value="ARMISTICIO">ARMISTICIO</option>
+              </select>
+            </span>
+            al nuevo jefe de misión antes del viernes.&rdquo;
+          </p>
+        </div>
+
+        <div class="glossary-grid" aria-label="Tabla de referencia consular">
+          <div class="glossary-card">
+            <strong>K-07 &rarr; Vía discreta</strong>
+            Comunicación extraoficial y confidencial entre gobiernos para explorar acuerdos sin exposición mediática ni costes políticos internos.
+          </div>
+          <div class="glossary-card">
+            <strong>M-14 &rarr; Comunicación escrita</strong>
+            Documento diplomático habitual redactado en tercera persona, sin firma autógrafa pero sellado, usado para gestiones formales discretas.
+          </div>
+          <div class="glossary-card">
+            <strong>R-22 &rarr; Asentimiento previo</strong>
+            Aprobación confidencial que el Estado receptor concede antes de que el Estado acreditante nombre oficialmente a un nuevo Embajador.
+          </div>
+          <div class="glossary-card">
+            <strong>Distractor &rarr; Exequátur / PNG</strong>
+            El <em>Exequátur</em> autoriza a un cónsul (no a un embajador), mientras que <em>Persona Non Grata</em> implica expulsión diplomática.
+          </div>
+        </div>
+
+        <div id="feedbackLevel1" class="feedback-panel" hidden></div>
+
+        <div class="action-row">
+          <button type="button" id="btnVerifyLevel1" class="btn btn-primary">
+            Validar Descifrado del Cable
+          </button>
+          <button type="button" id="btnNextToLevel2" class="btn btn-secondary" hidden>
+            Avanzar a Sala de Protocolo &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- NIVEL 2: SALA DE PROTOCOLO -->
+      <section id="screenLevel2" class="screen-section" aria-labelledby="level2Heading" hidden>
+        <p class="eyebrow">Nivel 2 de 3 &bull; Ceremonial de Estado</p>
+        <h2 id="level2Heading" class="section-title">Auditoría de Mesa Bilateral</h2>
+        <p class="lead-text">
+          Faltan 20 minutos para que ingresen las delegaciones a la Sala de Tratados de Winfield. Inspecciona las 4 estaciones de la mesa y dictamina cuáles cumplen el protocolo diplomático internacional y cuáles constituyen <strong>infracciones graves</strong> que podrían abortar la reunión.
+        </p>
+
+        <div class="protocol-stage">
+          <div class="protocol-table-visual">
+            <p>DISPOSICIÓN DE MESA BILATERAL &mdash; CUMBRE RESERVADA WINFIELD</p>
+          </div>
+
+          <div class="stations-grid" id="stationsContainer">
+            <!-- Estación 1: Infracción (Derecha de honor) -->
+            <article class="station-card" data-station="0" data-expected="breach">
+              <div>
+                <div class="station-header">
+                  <span class="station-tag">ESTACIÓN 01 // BANDERAS</span>
+                </div>
+                <h3 class="station-title">Precedencia en el Testero</h3>
+                <p class="station-detail">
+                  La bandera del país anfitrión ocupa el puesto de honor (derecha del estrado), relegando a la bandera de la delegación visitante al extremo izquierdo secundario.
+                </p>
+              </div>
+              <div class="audit-controls" role="group" aria-label="Dictamen Estación 1">
+                <button type="button" class="audit-btn choice-valid" data-choice="valid" aria-pressed="false">Correcto</button>
+                <button type="button" class="audit-btn choice-breach" data-choice="breach" aria-pressed="false">Infracción</button>
+              </div>
+            </article>
+
+            <!-- Estación 2: Correcto (Tratamiento) -->
+            <article class="station-card" data-station="1" data-expected="valid">
+              <div>
+                <div class="station-header">
+                  <span class="station-tag">ESTACIÓN 02 // TARJETAS</span>
+                </div>
+                <h3 class="station-title">Tratamiento en Sitiales</h3>
+                <p class="station-detail">
+                  El cartel del Embajador visitante indica &ldquo;Excelentísimo Señor Embajador&rdquo;, mientras que el del Subsecretario adjunto indica &ldquo;Honorable Señor Subsecretario&rdquo;.
+                </p>
+              </div>
+              <div class="audit-controls" role="group" aria-label="Dictamen Estación 2">
+                <button type="button" class="audit-btn choice-valid" data-choice="valid" aria-pressed="false">Correcto</button>
+                <button type="button" class="audit-btn choice-breach" data-choice="breach" aria-pressed="false">Infracción</button>
+              </div>
+            </article>
+
+            <!-- Estación 3: Correcto (Alternado / Alternat) -->
+            <article class="station-card" data-station="2" data-expected="valid">
+              <div>
+                <div class="station-header">
+                  <span class="station-tag">ESTACIÓN 03 // TRATADO</span>
+                </div>
+                <h3 class="station-title">Carpetas de Firma (Alternat)</h3>
+                <p class="station-detail">
+                  Cada delegación conserva un ejemplar original del Memorándum donde el nombre de su propio Estado y la firma de su plenipotenciario aparecen en primer lugar.
+                </p>
+              </div>
+              <div class="audit-controls" role="group" aria-label="Dictamen Estación 3">
+                <button type="button" class="audit-btn choice-valid" data-choice="valid" aria-pressed="false">Correcto</button>
+                <button type="button" class="audit-btn choice-breach" data-choice="breach" aria-pressed="false">Infracción</button>
+              </div>
+            </article>
+
+            <!-- Estación 4: Infracción (Prensa en sesión reservada) -->
+            <article class="station-card" data-station="3" data-expected="breach">
+              <div>
+                <div class="station-header">
+                  <span class="station-tag">ESTACIÓN 04 // ACCESO</span>
+                </div>
+                <h3 class="station-title">Acreditación de Prensa</h3>
+                <p class="station-detail">
+                  Se ha autorizado el ingreso de micrófonos abiertos y transmisión en directo durante toda la sesión preliminar de negociación de concesiones mutuas.
+                </p>
+              </div>
+              <div class="audit-controls" role="group" aria-label="Dictamen Estación 4">
+                <button type="button" class="audit-btn choice-valid" data-choice="valid" aria-pressed="false">Correcto</button>
+                <button type="button" class="audit-btn choice-breach" data-choice="breach" aria-pressed="false">Infracción</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="feedbackLevel2" class="feedback-panel" hidden></div>
+
+        <div class="action-row">
+          <button type="button" id="btnVerifyLevel2" class="btn btn-primary">
+            Certificar Auditoría de Protocolo
+          </button>
+          <button type="button" id="btnNextToLevel3" class="btn btn-secondary" hidden>
+            Avanzar a Canal Reservado &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- NIVEL 3: CANAL RESERVADO (BACKCHANNEL DIPLOMACY) -->
+      <section id="screenLevel3" class="screen-section" aria-labelledby="level3Heading" hidden>
+        <p class="eyebrow">Nivel 3 de 3 &bull; Gestión de Crisis en Tiempo Real</p>
+        <h2 id="level3Heading" class="section-title">Canal Reservado (Backchannel Diplomacy)</h2>
+        <p class="lead-text">
+          La negociación ha comenzado, pero la situación exterior se deteriora. Cada decisión definirá si el conflicto se resuelve mediante discreción estratégica o colapsa bajo el peso de la diplomacia pública.
+        </p>
+
+        <div class="stability-meter-box">
+          <div class="stability-header">
+            <span>Índice de Estabilidad Bilateral</span>
+            <span id="stabilityPercent">60%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="stabilityBarRole">
+            <div id="stabilityFill" class="progress-fill" style="width: 60%;"></div>
+          </div>
+        </div>
+
+        <div id="crisisContainer">
+          <!-- Renderizado dinámico de Rondas 1 y 2 -->
+        </div>
+
+        <div id="feedbackLevel3" class="feedback-panel" hidden></div>
+
+        <div class="action-row">
+          <button type="button" id="btnFinishMission" class="btn btn-primary" hidden>
+            Emitir Informe Final de Misión &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA FINAL: EVALUACIÓN Y CERTIFICADO -->
+      <section id="screenFinal" class="screen-section" aria-labelledby="finalHeading" hidden>
+        <p class="eyebrow">Cierre de Expediente &bull; Evaluación Doctrinal</p>
+        <h2 id="finalHeading" class="section-title">Resolución de Operación Winfield</h2>
+
+        <div class="certificate-frame">
+          <p class="eyebrow" style="margin-bottom: 0.1rem;">Cancillería Visión y Fórmula &mdash; Otorga el Rango de:</p>
+          <div id="finalRankTitle" class="certificate-rank">Embajador Plenipotenciario</div>
+          <p id="finalSummaryNarrative" style="font-size: 0.96rem; color: var(--ink-secondary);"></p>
+
+          <div class="metrics-summary">
+            <div class="metric-box">
+              <div class="val" id="metricTime">00:00</div>
+              <div class="lbl">Tiempo Restante</div>
+            </div>
+            <div class="metric-box">
+              <div class="val" id="metricStability">85%</div>
+              <div class="lbl">Estabilidad Bilateral</div>
+            </div>
+            <div class="metric-box">
+              <div class="val" id="metricAccuracy">100%</div>
+              <div class="lbl">Precisión Protocolar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctrine-comparison">
+          <article class="info-panel">
+            <h3>Diplomacia Pública (Escenario Abierto)</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary);">
+              Orientada a moldear la opinión pública internacional y proyectar firmeza ante audiencias domésticas. Su límite en crisis agudas es el <strong>efecto de audiencia</strong>: una vez que un líder se compromete públicamente, retroceder se percibe como capitulación.
+            </p>
+          </article>
+          <article class="info-panel">
+            <h3>Backchannel Diplomacy (Canal Reservado)</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary);">
+              Negociación discreta y no atribuible que permite explorar fórmulas de compromiso, probar concesiones mutuas y salvar el prestigio de ambas partes antes de anunciar un acuerdo formal en la mesa oficial.
+            </p>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="btnRestart" class="btn btn-primary">
+            Nueva Simulación
+          </button>
+          <button type="button" id="btnCopySummary" class="btn btn-outline">
+            Copiar Acta de Resultados
+          </button>
+          <span id="copyToast" class="copy-toast" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Nativo <dialog> para Inteligencia Contextual -->
+  <dialog id="intelDialog" class="intel-dialog" aria-labelledby="intelDialogTitle">
+    <div class="dialog-header">
+      <h3 id="intelDialogTitle">Boletín de Inteligencia Diplomática</h3>
+    </div>
+    <p id="intelDialogBody" style="font-size: 0.93rem; color: var(--ink-secondary); line-height: 1.55;"></p>
+    <div class="dialog-actions">
+      <button type="button" id="btnCloseIntel" class="btn btn-secondary">Entendido, volver al expediente</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ==========================================================================
+         ESTADO GLOBAL Y DATOS DE MISIÓN
+         ========================================================================== */
+      const STORAGE_KEY = 'vision_formula_winfield_record_v1';
+
+      const HINTS_BY_LEVEL = {
+        1: 'Pista de Criptografía Consular: K-07 alude al conducto secreto fuera de cámaras (Canal Reservado); M-14 es el documento en tercera persona sin firma (Nota Verbal); R-22 es la venia previa antes de acreditar a un embajador (Plácet).',
+        2: 'Pista de Ceremonial: En una visita bilateral oficial, el anfitrión cede la derecha de honor al pabellón del visitante (Estación 1 es infracción). Asimismo, las negociaciones preliminares requieren confidencialidad sin prensa abierta (Estación 4 es infracción).',
+        3: 'Pista Estratégica: Evita respuestas públicas reactivas que encierren a ambos gobiernos en posturas irreductibles. Prioriza emisarios discretos y fórmulas de desescalada no atribuibles.'
+      };
+
+      const CRISIS_ROUNDS = [
+        {
+          id: 1,
+          title: 'Ronda 1: Filtración de Borrador Sancionador en Prensa Internacional',
+          dispatch: 'Un diario financiero acaba de publicar un borrador interno con aranceles del 35% contra exportaciones clave de nuestro aliado. Los portavoces parlamentarios exigen una respuesta inmediata y contundente.',
+          options: [
+            {
+              channel: 'DIPLOMACIA PÚBLICA // CONFRONTACIÓN',
+              title: 'Convocar rueda de prensa inmediata y anunciar aranceles recíprocos equivalentes',
+              desc: 'Demuestra firmeza ante la opinión pública nacional, pero convierte un borrador interno en un compromiso público irreversible.',
+              stabilityDelta: -25,
+              timeDelta: -15,
+              correct: false,
+              analysis: 'Error de escalada: Responder en público obliga a la contraparte a endurecer su postura para no perder prestigio doméstico.'
+            },
+            {
+              channel: 'BACKCHANNEL DIPLOMACY // CANAL RESERVADO',
+              title: 'Despachar un emisario extraoficial por la puerta lateral con una Nota Verbal no atribuible',
+              desc: 'Aclara en privado que el documento filtrado es un borrador obsoleto y propone congelar toda medida mientras se negocia en Winfield.',
+              stabilityDelta: +20,
+              timeDelta: +15,
+              correct: true,
+              analysis: 'Aciertos de canal reservado: Desactiva la crisis sin humillar públicamente a ninguna de las cancillerías.'
+            },
+            {
+              channel: 'DIPLOMACIA PÚBLICA // AMBIGÜEDAD',
+              title: 'Publicar un comunicado oficial negando el diálogo hasta que el aliado se disculpe',
+              desc: 'Condiciona la cumbre a una rectificación pública previa de la delegación visitante.',
+              stabilityDelta: -20,
+              timeDelta: -10,
+              correct: false,
+              analysis: 'Exigir disculpas públicas previas bloquea la salida negociada y destruye la confianza bilateral.'
+            }
+          ]
+        },
+        {
+          id: 2,
+          title: 'Ronda 2: Fórmula de Cierre y Salida Honrosa (Face-Saving)',
+          dispatch: 'El enviado especial acepta retirar las medidas comerciales si logramos presentar un acuerdo equilibrado ante sus sectores internos en menos de una hora.',
+          options: [
+            {
+              channel: 'BACKCHANNEL DIPLOMACY // FÓRMULA DE COMPROMISO',
+              title: 'Pactar en privado una "Comisión Técnica Conjunta" con suspensión simultánea de aranceles',
+              desc: 'Permite a ambos gobiernos anunciar ante sus parlamentos que defendieron sus intereses mediante un mecanismo bilateral ordenado.',
+              stabilityDelta: +20,
+              timeDelta: +25,
+              correct: true,
+              analysis: 'Excelente maniobra: El principio de "salvar la cara" (face-saving) es esencial en el cierre de negociaciones reservadas.'
+            },
+            {
+              channel: 'DIPLOMACIA PÚBLICA // FILTRACIÓN TÁCTICA',
+              title: 'Filtrar a los periodistas que el aliado cedió ante nuestra presión diplomática',
+              desc: 'Busca obtener rédito político interno atribuyéndose una victoria unilateral tras la reunión.',
+              stabilityDelta: -30,
+              timeDelta: -20,
+              correct: false,
+              analysis: 'Ruptura de confidencialidad: Traicionar la reserva del backchannel destruye la credibilidad futura del Estado.'
+            }
+          ]
+        }
+      ];
+
+      const state = {
+        currentLevel: 0, // 0 = briefing, 1..3 = niveles, 4 = final
+        timeRemaining: 180,
+        timerInterval: null,
+        stability: 60,
+        errorsCount: 0,
+        hintsUsed: 0,
+        level1Solved: false,
+        level2Solved: false,
+        crisisRoundIndex: 0,
+        stationDecisions: [null, null, null, null]
+      };
+
+      /* ==========================================================================
+         REFERENCIAS DOM
+         ========================================================================== */
+      const dom = {
+        hudBar: document.getElementById('hudBar'),
+        hudLevel: document.getElementById('hudLevel'),
+        hudRank: document.getElementById('hudRank'),
+        hudTimer: document.getElementById('hudTimer'),
+        timeDeltaBadge: document.getElementById('timeDeltaBadge'),
+        btnOpenIntel: document.getElementById('btnOpenIntel'),
+
+        screenBriefing: document.getElementById('screenBriefing'),
+        screenLevel1: document.getElementById('screenLevel1'),
+        screenLevel2: document.getElementById('screenLevel2'),
+        screenLevel3: document.getElementById('screenLevel3'),
+        screenFinal: document.getElementById('screenFinal'),
+
+        savedRecordBanner: document.getElementById('savedRecordBanner'),
+        bestRankText: document.getElementById('bestRankText'),
+        bestTimeText: document.getElementById('bestTimeText'),
+
+        btnStartMission: document.getElementById('btnStartMission'),
+        btnVerifyLevel1: document.getElementById('btnVerifyLevel1'),
+        btnNextToLevel2: document.getElementById('btnNextToLevel2'),
+        feedbackLevel1: document.getElementById('feedbackLevel1'),
+
+        stationsContainer: document.getElementById('stationsContainer'),
+        btnVerifyLevel2: document.getElementById('btnVerifyLevel2'),
+        btnNextToLevel3: document.getElementById('btnNextToLevel3'),
+        feedbackLevel2: document.getElementById('feedbackLevel2'),
+
+        stabilityPercent: document.getElementById('stabilityPercent'),
+        stabilityFill: document.getElementById('stabilityFill'),
+        stabilityBarRole: document.getElementById('stabilityBarRole'),
+        crisisContainer: document.getElementById('crisisContainer'),
+        feedbackLevel3: document.getElementById('feedbackLevel3'),
+        btnFinishMission: document.getElementById('btnFinishMission'),
+
+        finalRankTitle: document.getElementById('finalRankTitle'),
+        finalSummaryNarrative: document.getElementById('finalSummaryNarrative'),
+        metricTime: document.getElementById('metricTime'),
+        metricStability: document.getElementById('metricStability'),
+        metricAccuracy: document.getElementById('metricAccuracy'),
+        btnRestart: document.getElementById('btnRestart'),
+        btnCopySummary: document.getElementById('btnCopySummary'),
+        copyToast: document.getElementById('copyToast'),
+
+        intelDialog: document.getElementById('intelDialog'),
+        intelDialogBody: document.getElementById('intelDialogBody'),
+        btnCloseIntel: document.getElementById('btnCloseIntel')
+      };
+
+      /* ==========================================================================
+         UTILIDADES DE TIEMPO, RANGO Y PERSISTENCIA
+         ========================================================================== */
+      function formatSeconds(sec) {
+        const safe = Math.max(0, Math.floor(sec));
+        const m = String(Math.floor(safe / 60)).padStart(2, '0');
+        const s = String(safe % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function computeDynamicRank() {
+        if (state.timeRemaining <= 0) return 'Agregado Junior';
+        if (state.currentLevel >= 3 && state.timeRemaining >= 140 && state.errorsCount === 0 && state.stability >= 80) {
+          return 'Embajador Plenipotenciario';
+        }
+        if (state.currentLevel >= 2 && state.timeRemaining >= 95 && state.errorsCount <= 1) {
+          return 'Consejero de Estado';
+        }
+        if (state.currentLevel >= 2 || state.timeRemaining >= 55) {
+          return 'Oficial de Enlace Senior';
+        }
+        return 'Agregado Junior';
+      }
+
+      function showTimeDelta(delta) {
+        const badge = dom.timeDeltaBadge;
+        badge.textContent = delta > 0 ? `+${delta}s` : `${delta}s`;
+        badge.className = `time-delta-badge show ${delta > 0 ? 'bonus' : 'penalty'}`;
+        clearTimeout(badge._hideTimer);
+        badge._hideTimer = setTimeout(() => {
+          badge.classList.remove('show');
+        }, 2200);
+      }
+
+      function adjustTime(delta) {
+        state.timeRemaining = Math.max(0, state.timeRemaining + delta);
+        showTimeDelta(delta);
+        updateHUD();
+        if (state.timeRemaining === 0 && state.currentLevel >= 1 && state.currentLevel <= 3) {
+          finishMission(true);
+        }
+      }
+
+      function updateHUD() {
+        if (state.currentLevel >= 1 && state.currentLevel <= 3) {
+          dom.hudBar.hidden = false;
+          dom.hudLevel.textContent = `Nivel ${state.currentLevel} / 3`;
+          dom.hudRank.textContent = computeDynamicRank();
+          dom.hudTimer.textContent = formatSeconds(state.timeRemaining);
+
+          dom.hudTimer.classList.remove('is-warning', 'is-critical');
+          if (state.timeRemaining <= 30) {
+            dom.hudTimer.classList.add('is-critical');
+          } else if (state.timeRemaining <= 65) {
+            dom.hudTimer.classList.add('is-warning');
+          }
+        } else {
+          dom.hudBar.hidden = true;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.timerInterval = setInterval(() => {
+          if (state.timeRemaining > 0) {
+            state.timeRemaining -= 1;
+            updateHUD();
+          }
+          if (state.timeRemaining <= 0) {
+            finishMission(true);
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+      }
+
+      function loadSavedRecord() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data && data.rank) {
+            dom.savedRecordBanner.hidden = false;
+            dom.bestRankText.textContent = data.rank;
+            dom.bestTimeText.textContent = formatSeconds(data.timeRemaining || 0);
+          }
+        } catch (err) {
+          console.warn('No se pudo leer localStorage:', err);
+        }
+      }
+
+      function saveRecord(rank, timeRemaining) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const prev = raw ? JSON.parse(raw) : null;
+          if (!prev || timeRemaining >= (prev.timeRemaining || 0)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              rank,
+              timeRemaining,
+              date: new Date().toISOString()
+            }));
+          }
+        } catch (err) {
+          console.warn('No se pudo guardar en localStorage:', err);
+        }
+      }
+
+      /* ==========================================================================
+         NAVEGACIÓN ENTRE PANTALLAS
+         ========================================================================== */
+      function showScreen(levelNumber) {
+        state.currentLevel = levelNumber;
+        dom.screenBriefing.hidden = levelNumber !== 0;
+        dom.screenLevel1.hidden = levelNumber !== 1;
+        dom.screenLevel2.hidden = levelNumber !== 2;
+        dom.screenLevel3.hidden = levelNumber !== 3;
+        dom.screenFinal.hidden = levelNumber !== 4;
+        updateHUD();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ==========================================================================
+         NIVEL 1: VALIJA DIPLOMÁTICA
+         ========================================================================== */
+      function handleVerifyLevel1() {
+        if (state.level1Solved) return;
+
+        const slots = [
+          document.getElementById('slot1'),
+          document.getElementById('slot2'),
+          document.getElementById('slot3')
+        ];
+
+        const allFilled = slots.every((sel) => sel.value !== '');
+        if (!allFilled) {
+          renderFeedback(
+            dom.feedbackLevel1,
+            true,
+            'Cable Incompleto',
+            'Debes seleccionar los tres códigos diplomáticos (K-07, M-14 y R-22) antes de transmitir el descifrado.'
+          );
+          return;
+        }
+
+        let correctCount = 0;
+        slots.forEach((sel) => {
+          sel.classList.remove('is-correct', 'is-wrong');
+          if (sel.value === sel.dataset.answer) {
+            sel.classList.add('is-correct');
+            correctCount += 1;
+          } else {
+            sel.classList.add('is-wrong');
+          }
+        });
+
+        if (correctCount === 3) {
+          state.level1Solved = true;
+          slots.forEach((sel) => { sel.disabled = true; });
+          dom.btnVerifyLevel1.hidden = true;
+          dom.btnNextToLevel2.hidden = false;
+          adjustTime(+30);
+          renderFeedback(
+            dom.feedbackLevel1,
+            false,
+            'Cable Descifrado (+30s de Ventaja Estratégica)',
+            'Análisis Doctrinal: El uso de una Nota Verbal a través de un Canal Reservado permite confirmar intenciones sin comprometer jurídicamente al Jefe de Estado, mientras que el Plácet garantiza la idoneidad confidencial del embajador antes de su anuncio público.'
+          );
+        } else {
+          state.errorsCount += 1;
+          adjustTime(-20);
+          renderFeedback(
+            dom.feedbackLevel1,
+            true,
+            `Error de Interpretación Consular (-20s) — ${correctCount}/3 aciertos`,
+            'Revisa el glosario: distingue entre la aprobación confidencial previa de un embajador (Plácet) y la autorización de un cónsul (Exequátur).'
+          );
+        }
+      }
+
+      /* ==========================================================================
+         NIVEL 2: SALA DE PROTOCOLO
+         ========================================================================== */
+      function initLevel2Interactions() {
+        const cards = dom.stationsContainer.querySelectorAll('.station-card');
+        cards.forEach((card) => {
+          const stationIdx = Number(card.dataset.station);
+          const buttons = card.querySelectorAll('.audit-btn');
+          buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (state.level2Solved) return;
+              buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+              btn.setAttribute('aria-pressed', 'true');
+              card.classList.add('inspected');
+              state.stationDecisions[stationIdx] = btn.dataset.choice;
+            });
+          });
+        });
+      }
+
+      function handleVerifyLevel2() {
+        if (state.level2Solved) return;
+
+        if (state.stationDecisions.some((d) => d === null)) {
+          renderFeedback(
+            dom.feedbackLevel2,
+            true,
+            'Auditoría Incompleta',
+            'Debes inspeccionar y emitir dictamen (Correcto o Infracción) en las 4 estaciones de la mesa bilateral.'
+          );
+          return;
+        }
+
+        const cards = dom.stationsContainer.querySelectorAll('.station-card');
+        let correctStations = 0;
+        cards.forEach((card, idx) => {
+          if (state.stationDecisions[idx] === card.dataset.expected) {
+            correctStations += 1;
+          }
+        });
+
+        if (correctStations === 4) {
+          state.level2Solved = true;
+          dom.btnVerifyLevel2.hidden = true;
+          dom.btnNextToLevel3.hidden = false;
+          adjustTime(+35);
+          renderFeedback(
+            dom.feedbackLevel2,
+            false,
+            'Protocolo Certificado (+35s de Ventaja Estratégica)',
+            'Análisis de Ceremonial: Detectaste con precisión las dos faltas graves: (1) En cortesía bilateral, el pabellón visitante ocupa la derecha de honor como gesto de hospitalidad; (2) Las sesiones preliminares de negociación exigen reserva absoluta sin micrófonos abiertos. El principio de Alternat y los tratamientos oficiales eran correctos.'
+          );
+        } else {
+          state.errorsCount += 1;
+          adjustTime(-20);
+          renderFeedback(
+            dom.feedbackLevel2,
+            true,
+            `Fallo en Auditoría de Ceremonial (-20s) — ${correctStations}/4 estaciones acertadas`,
+            'Verifica la cortesía de banderas hacia el huésped extranjero y recuerda que las negociaciones de compromiso nunca se realizan con prensa en vivo.'
+          );
+        }
+      }
+
+      /* ==========================================================================
+         NIVEL 3: CANAL RESERVADO (BACKCHANNEL)
+         ========================================================================== */
+      function updateStabilityUI() {
+        const clamped = Math.max(0, Math.min(100, state.stability));
+        state.stability = clamped;
+        dom.stabilityPercent.textContent = `${clamped}%`;
+        dom.stabilityFill.style.width = `${clamped}%`;
+        dom.stabilityBarRole.setAttribute('aria-valuenow', String(clamped));
+
+        if (clamped <= 30) {
+          dom.stabilityFill.style.background = 'var(--status-danger)';
+        } else if (clamped <= 55) {
+          dom.stabilityFill.style.background = 'var(--status-warn)';
+        } else {
+          dom.stabilityFill.style.background = 'linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-green) 100%)';
+        }
+      }
+
+      function renderCrisisRound() {
+        const round = CRISIS_ROUNDS[state.crisisRoundIndex];
+        if (!round) return;
+
+        dom.feedbackLevel3.hidden = true;
+        dom.crisisContainer.innerHTML = `
+          <div class="crisis-dispatch">
+            <h3>${round.title}</h3>
+            <p style="font-size: 0.93rem; color: var(--ink-secondary);">${round.dispatch}</p>
+          </div>
+          <div class="decision-options" id="crisisOptionsList">
+            ${round.options.map((opt, idx) => `
+              <button type="button" class="decision-card" data-opt-idx="${idx}">
+                <span class="decision-channel-tag">${opt.channel}</span>
+                <strong>${opt.title}</strong>
+                <span class="desc">${opt.desc}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        const optButtons = dom.crisisContainer.querySelectorAll('.decision-card');
+        optButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.optIdx);
+            handleCrisisChoice(round.options[idx]);
+          });
+        });
+      }
+
+      function handleCrisisChoice(option) {
+        // Deshabilitar botones de la ronda actual
+        dom.crisisContainer.querySelectorAll('.decision-card').forEach((b) => {
+          b.disabled = true;
+          b.style.opacity = '0.72';
+          b.style.cursor = 'default';
+        });
+
+        state.stability += option.stabilityDelta;
+        updateStabilityUI();
+
+        if (!option.correct) {
+          state.errorsCount += 1;
+        }
+        adjustTime(option.timeDelta);
+
+        renderFeedback(
+          dom.feedbackLevel3,
+          !option.correct,
+          `${option.correct ? 'Maniobra Estratégica Exitosa' : 'Escalada Diplomática'} (${option.timeDelta > 0 ? '+' : ''}${option.timeDelta}s | Estabilidad ${option.stabilityDelta > 0 ? '+' : ''}${option.stabilityDelta}%)`,
+          option.analysis
+        );
+
+        if (state.timeRemaining <= 0) return;
+
+        if (state.crisisRoundIndex < CRISIS_ROUNDS.length - 1) {
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'btn btn-secondary';
+          nextBtn.textContent = 'Continuar a Ronda 2 de Negociación →';
+          nextBtn.addEventListener('click', () => {
+            state.crisisRoundIndex += 1;
+            renderCrisisRound();
+          });
+          dom.feedbackLevel3.appendChild(nextBtn);
+        } else {
+          dom.btnFinishMission.hidden = false;
+        }
+      }
+
+      /* ==========================================================================
+         RETROALIMENTACIÓN Y CIERRE DE MISIÓN
+         ========================================================================== */
+      function renderFeedback(container, isError, heading, bodyText) {
+        container.hidden = false;
+        container.classList.toggle('is-error', isError);
+        container.innerHTML = `
+          <h4>${heading}</h4>
+          <p>${bodyText}</p>
+        `;
+      }
+
+      function finishMission(timedOut = false) {
+        stopTimer();
+        showScreen(4);
+
+        const finalRank = timedOut ? 'Agregado Junior' : computeDynamicRank();
+        const accuracy = Math.max(0, Math.round(100 - state.errorsCount * 18 - state.hintsUsed * 7));
+
+        dom.finalRankTitle.textContent = finalRank;
+        dom.metricTime.textContent = formatSeconds(state.timeRemaining);
+        dom.metricStability.textContent = `${state.stability}%`;
+        dom.metricAccuracy.textContent = `${accuracy}%`;
+
+        if (timedOut) {
+          dom.finalSummaryNarrative.textContent =
+            'El tiempo táctico se agotó antes de consolidar el acuerdo bilateral en Winfield House. La presión de la diplomacia pública desbordó los canales reservados. Puedes reintentar la operación para mejorar tu margen estratégico.';
+        } else {
+          dom.finalSummaryNarrative.textContent =
+            `Has completado Operación Winfield preservando la relación bilateral con un ${state.stability}% de estabilidad. Tu desempeño demuestra dominio del ceremonial de Estado y capacidad para operar en canales reservados sin ceder ante el ruido mediático.`;
+          saveRecord(finalRank, state.timeRemaining);
+        }
+      }
+
+      /* ==========================================================================
+         REINICIO Y EVENTOS PRINCIPALES
+         ========================================================================== */
+      function resetAndStartMission() {
+        state.timeRemaining = 180;
+        state.stability = 60;
+        state.errorsCount = 0;
+        state.hintsUsed = 0;
+        state.level1Solved = false;
+        state.level2Solved = false;
+        state.crisisRoundIndex = 0;
+        state.stationDecisions = [null, null, null, null];
+
+        // Reset Nivel 1
+        ['slot1', 'slot2', 'slot3'].forEach((id) => {
+          const el = document.getElementById(id);
+          el.value = '';
+          el.disabled = false;
+          el.classList.remove('is-correct', 'is-wrong');
+        });
+        dom.feedbackLevel1.hidden = true;
+        dom.btnVerifyLevel1.hidden = false;
+        dom.btnNextToLevel2.hidden = true;
+
+        // Reset Nivel 2
+        dom.stationsContainer.querySelectorAll('.station-card').forEach((card) => {
+          card.classList.remove('inspected');
+          card.querySelectorAll('.audit-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        });
+        dom.feedbackLevel2.hidden = true;
+        dom.btnVerifyLevel2.hidden = false;
+        dom.btnNextToLevel3.hidden = true;
+
+        // Reset Nivel 3
+        updateStabilityUI();
+        dom.feedbackLevel3.hidden = true;
+        dom.btnFinishMission.hidden = true;
+        renderCrisisRound();
+
+        dom.copyToast.textContent = '';
+        showScreen(1);
+        startTimer();
+      }
+
+      // Listeners de Navegación y Acciones
+      dom.btnStartMission.addEventListener('click', resetAndStartMission);
+      dom.btnVerifyLevel1.addEventListener('click', handleVerifyLevel1);
+      dom.btnNextToLevel2.addEventListener('click', () => showScreen(2));
+
+      dom.btnVerifyLevel2.addEventListener('click', handleVerifyLevel2);
+      dom.btnNextToLevel3.addEventListener('click', () => {
+        renderCrisisRound();
+        showScreen(3);
+      });
+
+      dom.btnFinishMission.addEventListener('click', () => finishMission(false));
+      dom.btnRestart.addEventListener('click', () => {
+        loadSavedRecord();
+        resetAndStartMission();
+      });
+
+      // Modal nativo <dialog> de Inteligencia
+      dom.btnOpenIntel.addEventListener('click', () => {
+        const hint = HINTS_BY_LEVEL[state.currentLevel] || 'Analiza con rigor los principios del derecho diplomático.';
+        state.hintsUsed += 1;
+        adjustTime(-15);
+        dom.intelDialogBody.textContent = hint;
+        if (typeof dom.intelDialog.showModal === 'function') {
+          dom.intelDialog.showModal();
+        }
+      });
+
+      dom.btnCloseIntel.addEventListener('click', () => {
+        dom.intelDialog.close();
+      });
+
+      // Copiar resumen al portapapeles
+      dom.btnCopySummary.addEventListener('click', () => {
+        const summary = [
+          'VISIÓN Y FÓRMULA — OPERACIÓN WINFIELD',
+          `Rango alcanzado: ${dom.finalRankTitle.textContent}`,
+          `Tiempo restante: ${dom.metricTime.textContent}`,
+          `Estabilidad bilateral: ${dom.metricStability.textContent}`,
+          `Precisión protocolar: ${dom.metricAccuracy.textContent}`
+        ].join('\n');
+
+        const tempArea = document.createElement('textarea');
+        tempArea.value = summary;
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          dom.copyToast.textContent = 'Acta copiada al portapapeles.';
+        } catch (err) {
+          dom.copyToast.textContent = 'No se pudo copiar automáticamente.';
+        }
+        document.body.removeChild(tempArea);
+      });
+
+      // Inicialización
+      initLevel2Interactions();
+      loadSavedRecord();
+    })();
+  </script>
+</body>
+</html>
